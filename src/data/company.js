@@ -1,0 +1,22 @@
+export const COMPANY_INFO = {
+  name: 'C.M Traders Nepal',
+  tagline: 'Wholesale & Retail Dermatology & Skincare Distribution',
+  city: 'Biratnagar',
+  province: 'Koshi Province',
+  country: 'Nepal',
+  shortAddress: 'Hospital Chowk - Biratnagar, Nepal',
+  fullAddress: 'Hospital Chowk - Biratnagar, Koshi Province, Nepal',
+  phoneDisplay: '+977 980-2020009',
+  phoneCompact: '980-2020009',
+  phoneHref: 'tel:+9779802020009',
+  whatsappDigits: '9802020009',
+  whatsappHref: 'https://wa.me/9779802020009',
+  email: 'cmtradersnepal@gmail.com',
+  emailHref: 'mailto:cmtradersnepal@gmail.com',
+  panPlaceholder: '[Insert PAN Number]',
+  registrationStatus: 'Registered Wholesale & Retail Distribution Firm',
+  businessHours: [
+    { days: 'Sunday – Friday', hours: '9:30 AM – 6:30 PM' },
+    { days: 'Saturday', hours: 'Closed (Urgent Clinic Inquiries by Appointment)' },
+  ],
+};
