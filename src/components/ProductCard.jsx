@@ -19,12 +19,7 @@ export default function ProductCard({ product, compact = false, className = '' }
   const priceLabel = formatMrp(product.mrp);
   const showImage = Boolean(product.image) && !imgFailed;
 
-  const inquiryParams = new URLSearchParams();
-  inquiryParams.set('product', `${product.name} (${product.code})`);
-  if (product.brand && product.brand !== 'Partner Range') {
-    inquiryParams.set('brand', product.brand);
-  }
-  const inquiryHref = `/contact?${inquiryParams.toString()}`;
+  const detailHref = `/products/${encodeURIComponent(product.code)}`;
 
   return (
     <article
@@ -32,7 +27,7 @@ export default function ProductCard({ product, compact = false, className = '' }
     >
       {/* Product Image Stage */}
       <Link
-        to={inquiryHref}
+        to={detailHref}
         className={`relative bg-white sm:bg-slate-50/70 border-b border-slate-100 flex items-center justify-center overflow-hidden aspect-square sm:aspect-auto p-2.5 ${
           compact ? 'sm:h-44 sm:p-4' : 'sm:h-52 sm:p-5'
         }`}
@@ -72,7 +67,7 @@ export default function ProductCard({ product, compact = false, className = '' }
           <p className="hidden sm:block text-[11px] font-semibold uppercase tracking-wider text-sky-700">
             {product.category}
           </p>
-          <Link to={inquiryHref} className="block">
+          <Link to={detailHref} className="block">
             <h3 className="sm:mt-1 font-sans sm:font-display font-medium sm:font-bold text-xs sm:text-base text-slate-800 sm:text-slate-900 leading-snug group-hover:text-teal-700 transition-colors line-clamp-2 min-h-[2.25rem] sm:min-h-0">
               {product.name}
             </h3>
@@ -97,7 +92,7 @@ export default function ProductCard({ product, compact = false, className = '' }
               {product.code} &middot; {product.uom || 'PCS'}
             </span>
             <Link
-              to={inquiryHref}
+              to={detailHref}
               className="font-semibold text-teal-700 hover:text-teal-800 shrink-0"
             >
               Inquire
@@ -121,7 +116,7 @@ export default function ProductCard({ product, compact = false, className = '' }
           </div>
 
           <Link
-            to={inquiryHref}
+            to={detailHref}
             className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-teal-600 text-slate-800 hover:text-white border border-slate-200 hover:border-teal-600 text-sm font-semibold transition-colors"
           >
             <span>Inquire Product</span>

@@ -19,3 +19,25 @@ export const COMPANY_INFO = {
     { days: 'Saturday', hours: 'Closed (Urgent Clinic Inquiries by Appointment)' },
   ],
 };
+
+export function buildProductWhatsAppUrl(product, { orderType = 'Retail / General', quantity = '' } = {}) {
+  const mrpText =
+    product.mrp !== null && product.mrp !== undefined && product.mrp !== ''
+      ? `Rs. ${Number(product.mrp).toLocaleString('en-IN')}`
+      : 'Price on Inquiry';
+
+  const lines = [
+    `Hello ${COMPANY_INFO.name}, I would like to purchase / inquire about:`,
+    `Product: ${product.name}`,
+    `SKU Code: ${product.code}`,
+    `Unit: ${product.uom || 'PCS'}`,
+    `Reference MRP: ${mrpText}`,
+    `Order Type: ${orderType}`,
+  ];
+
+  if (quantity && quantity.trim()) {
+    lines.push(`Quantity / Note: ${quantity.trim()}`);
+  }
+
+  return `${COMPANY_INFO.whatsappHref}?text=${encodeURIComponent(lines.join('\n'))}`;
+}

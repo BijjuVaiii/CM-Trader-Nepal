@@ -320,15 +320,11 @@ export default function ProductsPage() {
                   <tbody className="divide-y divide-slate-100 bg-white">
                     {visibleProducts.map((product) => {
                       const priceLabel = formatMrp(product.mrp);
-                      const inquiryParams = new URLSearchParams();
-                      inquiryParams.set('product', `${product.name} (${product.code})`);
-                      if (product.brand !== 'Partner Range') {
-                        inquiryParams.set('brand', product.brand);
-                      }
+                      const detailHref = `/products/${encodeURIComponent(product.code)}`;
                       return (
                         <tr key={product.code} className="hover:bg-slate-50/70 transition-colors">
                           <td className="py-3 px-4">
-                            <div className="flex items-center gap-3">
+                            <Link to={detailHref} className="flex items-center gap-3 group">
                               <div className="w-11 h-11 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden p-1">
                                 {product.image ? (
                                   <img
@@ -342,14 +338,16 @@ export default function ProductsPage() {
                                 )}
                               </div>
                               <div>
-                                <div className="font-semibold text-slate-900">{product.name}</div>
+                                <div className="font-semibold text-slate-900 group-hover:text-teal-700 transition-colors">
+                                  {product.name}
+                                </div>
                                 {product.brand !== 'Partner Range' && (
                                   <div className="text-xs text-teal-700 font-medium">
                                     {product.brand}
                                   </div>
                                 )}
                               </div>
-                            </div>
+                            </Link>
                           </td>
                           <td className="py-3 px-4 font-mono text-xs text-slate-600">
                             {product.code}
@@ -363,7 +361,7 @@ export default function ProductsPage() {
                           </td>
                           <td className="py-3 px-4 text-right">
                             <Link
-                              to={`/contact?${inquiryParams.toString()}`}
+                              to={detailHref}
                               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-600 text-teal-700 hover:text-white text-xs font-semibold transition-colors"
                             >
                               <span>Inquire</span>
