@@ -8,7 +8,6 @@ import {
   Mail,
   CheckCircle2,
   ArrowRight,
-  FileText,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/company';
 import QuickInquiryBanner from '../components/QuickInquiryBanner';
@@ -143,16 +142,6 @@ export default function AboutPage() {
                     </dt>
                     <dd className="font-semibold text-slate-900 mt-1">
                       {COMPANY_INFO.fullAddress}
-                    </dd>
-                  </div>
-
-                  <div className="rounded-xl bg-sky-50/80 border border-sky-200 p-4">
-                    <dt className="text-xs font-semibold uppercase tracking-wider text-sky-800 flex items-center gap-1.5">
-                      <FileText className="w-3.5 h-3.5 text-sky-700" aria-hidden="true" />
-                      <span>PAN Details</span>
-                    </dt>
-                    <dd className="font-mono font-semibold text-slate-900 mt-1.5">
-                      PAN No: {COMPANY_INFO.panPlaceholder}
                     </dd>
                   </div>
                 </dl>

@@ -31,6 +31,7 @@ export default function ContactPage() {
   const [searchParams] = useSearchParams();
   const initialBrand = searchParams.get('brand');
   const initialType = searchParams.get('type');
+  const initialProduct = searchParams.get('product');
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -39,8 +40,10 @@ export default function ContactPage() {
     email: '',
     selectedBrands:
       initialBrand && PARTNER_BRANDS.some((b) => b.name === initialBrand) ? [initialBrand] : [],
-    otherBrands: '',
-    message: '',
+    otherBrands: initialProduct || '',
+    message: initialProduct
+      ? `Please share availability and wholesale/retail details for ${initialProduct}.`
+      : '',
   });
 
   const [errors, setErrors] = useState({});
@@ -57,7 +60,14 @@ export default function ContactPage() {
     if (initialType && INQUIRY_TYPES.includes(initialType)) {
       setFormData((prev) => ({ ...prev, inquiryType: initialType }));
     }
-  }, [initialBrand, initialType]);
+    if (initialProduct) {
+      setFormData((prev) => ({
+        ...prev,
+        otherBrands: initialProduct,
+        message: prev.message || `Please share availability and wholesale/retail details for ${initialProduct}.`,
+      }));
+    }
+  }, [initialBrand, initialType, initialProduct]);
 
   const toggleBrand = (brandName) => {
     setFormData((prev) => {

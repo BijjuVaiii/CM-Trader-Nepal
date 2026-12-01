@@ -10,9 +10,54 @@ import {
   Phone,
 } from 'lucide-react';
 import { PARTNER_BRANDS } from '../data/brands';
+import { PRODUCTS, FEATURED_PRODUCT_CODES } from '../data/products';
 import { COMPANY_INFO } from '../data/company';
+import ProductCard from '../components/ProductCard';
 import QuickInquiryBanner from '../components/QuickInquiryBanner';
 import { usePageMeta } from '../hooks/usePageMeta';
+
+const CATEGORY_TILES = [
+  {
+    category: 'Sunscreens & Photoprotection',
+    shortLabel: 'Sunscreens',
+    image: '/images/products/ce00010.webp',
+  },
+  {
+    category: 'Cleansers & Face Washes',
+    shortLabel: 'Face Wash',
+    image: '/images/products/ac00006.webp',
+  },
+  {
+    category: 'Moisturizers, Creams & Topicals',
+    shortLabel: 'Creams & Lotions',
+    image: '/images/products/ad00006.webp',
+  },
+  {
+    category: 'Serums & Targeted Actives',
+    shortLabel: 'Serums',
+    image: '/images/products/an00001.webp',
+  },
+  {
+    category: 'Hair & Scalp Care',
+    shortLabel: 'Hair Care',
+    image: '/images/products/bi00001.webp',
+  },
+  {
+    category: 'Soaps, Bars & Bath Care',
+    shortLabel: 'Soaps & Bars',
+    image: '/images/products/ac00012.webp',
+  },
+  {
+    category: 'Oral & Dental Care',
+    shortLabel: 'Oral Care',
+    image: '/images/products/de00018.webp',
+  },
+  {
+    category: 'Supplements & Wellness',
+    shortLabel: 'Wellness',
+    image: '/images/products/co00012.webp',
+  },
+];
 
 const TRUST_PILLARS = [
   {
@@ -52,29 +97,143 @@ export default function HomePage() {
   );
 
   const featuredBrands = PARTNER_BRANDS.filter((brand) => brand.featured);
+  const featuredProducts = FEATURED_PRODUCT_CODES.map((code) =>
+    PRODUCTS.find((p) => p.code === code)
+  ).filter(Boolean);
 
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-slate-50 bg-clinical-grid border-b border-slate-200/80">
+      {/* Top Section: Product Highlight */}
+      <section className="relative overflow-hidden bg-slate-50 bg-clinical-grid border-b border-slate-200/80 py-5 sm:py-16">
         <div
-          className="absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-white/90 to-transparent pointer-events-none"
+          className="hidden sm:block absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-white/90 to-transparent pointer-events-none"
           aria-hidden="true"
         />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-            {/* Hero Copy */}
-            <div className="lg:col-span-7 space-y-6">
+        <div className="relative max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5 sm:space-y-8">
+          {/* Desktop Editorial Header */}
+          <div className="hidden sm:flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-3xl space-y-3">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs text-xs font-semibold text-teal-700">
                 <Sparkles className="w-3.5 h-3.5 text-teal-600" aria-hidden="true" />
-                <span>Biratnagar &bull; Koshi Province &bull; Nepal</span>
+                <span>Product Price List Highlights &bull; {PRODUCTS.length} SKUs Available</span>
               </div>
+              <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+                Featured Dermatology &amp; Skincare Products
+              </h1>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                Explore authentic clinical dermatology and daily skincare formulations distributed by{' '}
+                <strong className="text-slate-900">C.M Traders Nepal</strong> across Biratnagar,
+                Koshi Province, and Nepal—with transparent reference MRP for wholesale and retail
+                inquiries.
+              </p>
+            </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-[1.15]">
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                to="/products"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition-colors"
+              >
+                <span>Browse Full Catalog ({PRODUCTS.length})</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-sm font-semibold shadow-2xs transition-colors"
+              >
+                <span>Send an Inquiry</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Mobile Compact White Showcase Container + Desktop 4-Column Grid */}
+          <div className="rounded-xl sm:rounded-none bg-white sm:bg-transparent border border-slate-200 sm:border-0 p-3 sm:p-0 shadow-2xs sm:shadow-none">
+            {/* Mobile Section Header Bar */}
+            <div className="flex sm:hidden items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-100">
+              <div>
+                <h1 className="font-display text-sm font-bold text-teal-700">
+                  Featured Products
+                </h1>
+                <p className="text-[11px] text-slate-500">
+                  {PRODUCTS.length} SKUs &bull; Wholesale &amp; Retail
+                </p>
+              </div>
+              <Link
+                to="/products"
+                className="px-3 py-1.5 rounded-md border border-teal-600 text-teal-700 hover:bg-teal-50 text-xs font-semibold shrink-0"
+              >
+                Browse All Products
+              </Link>
+            </div>
+
+            {/* Mobile Horizontal Product Shelf / Desktop 4-Col Grid */}
+            <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 overflow-x-auto sm:overflow-visible no-scrollbar snap-x sm:snap-none pb-1 sm:pb-0">
+              {featuredProducts.map((product) => (
+                <ProductCard
+                  key={product.code}
+                  product={product}
+                  compact
+                  className="w-[44%] min-w-[144px] shrink-0 snap-start sm:w-auto sm:min-w-0 sm:shrink"
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Category Thumbnail Strip (matching compact catalog categories) */}
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between px-0.5">
+              <h2 className="font-display text-sm sm:text-base font-bold text-slate-800">
+                Categories
+              </h2>
+              <Link
+                to="/products"
+                className="text-xs font-semibold text-teal-700 hover:text-teal-800 inline-flex items-center gap-1"
+              >
+                <span>All {PRODUCTS.length} Items</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="rounded-xl bg-white border border-slate-200 overflow-hidden shadow-2xs">
+              <div className="grid grid-cols-4 lg:grid-cols-8 divide-x divide-y divide-slate-100">
+                {CATEGORY_TILES.map((tile) => (
+                  <Link
+                    key={tile.category}
+                    to={`/products?category=${encodeURIComponent(tile.category)}`}
+                    className="group flex flex-col items-center justify-start p-2.5 sm:p-3.5 hover:bg-slate-50 transition-colors"
+                  >
+                    <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-lg bg-slate-50/70 border border-slate-100 flex items-center justify-center p-1.5 mb-2 overflow-hidden">
+                      <img
+                        src={tile.image}
+                        alt={tile.shortLabel}
+                        loading="lazy"
+                        className="max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-200"
+                      />
+                    </div>
+                    <span className="text-[11px] sm:text-xs font-medium text-slate-700 group-hover:text-teal-700 text-center leading-tight line-clamp-2">
+                      {tile.shortLabel}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Distribution Overview & Hub Details */}
+      <section className="py-16 sm:py-20 bg-white border-b border-slate-200/70">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
+                Biratnagar &bull; Koshi Province &bull; Nepal
+              </p>
+
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 leading-[1.15]">
                 Trusted Dermatology &amp; Skincare Distribution in{' '}
                 <span className="text-teal-700">Biratnagar &amp; Across Nepal</span>
-              </h1>
+              </h2>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
                 C.M Traders Nepal delivers authentic dermatological formulations and daily skincare
@@ -82,7 +241,7 @@ export default function HomePage() {
                 direct retail availability for individual buyers across Koshi Province and Nepal.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
                 <Link
                   to="/contact"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm sm:text-base shadow-sm transition-colors"
@@ -92,16 +251,16 @@ export default function HomePage() {
                 </Link>
                 <Link
                   to="/brands"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold text-sm sm:text-base shadow-2xs transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold text-sm sm:text-base shadow-2xs transition-colors"
                 >
                   <span>Explore Brands</span>
                 </Link>
               </div>
 
-              <div className="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-600">
+              <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-600">
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-teal-600" aria-hidden="true" />
-                  15 Partner Brands
+                  15 Partner Brands &bull; {PRODUCTS.length} Products
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-teal-600" aria-hidden="true" />
@@ -116,15 +275,15 @@ export default function HomePage() {
 
             {/* Clinical Trust & Distribution Summary Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-md space-y-6">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div className="rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="flex items-center justify-between border-b border-slate-200/80 pb-4">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
                       Distribution Hub
                     </p>
-                    <h2 className="font-display text-xl font-bold text-slate-900 mt-0.5">
+                    <h3 className="font-display text-xl font-bold text-slate-900 mt-0.5">
                       C.M Traders Nepal
-                    </h2>
+                    </h3>
                   </div>
                   <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200/70">
                     B2B &amp; B2C
@@ -132,21 +291,21 @@ export default function HomePage() {
                 </div>
 
                 <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 text-sm">
-                  <div className="rounded-2xl bg-slate-50 border border-slate-200/70 p-4">
+                  <div className="rounded-2xl bg-white border border-slate-200/80 p-4">
                     <dt className="text-xs font-medium text-slate-500">Primary Hub Location</dt>
                     <dd className="font-semibold text-slate-900 mt-1">
                       {COMPANY_INFO.fullAddress}
                     </dd>
                   </div>
 
-                  <div className="rounded-2xl bg-slate-50 border border-slate-200/70 p-4">
+                  <div className="rounded-2xl bg-white border border-slate-200/80 p-4">
                     <dt className="text-xs font-medium text-slate-500">Who We Supply</dt>
                     <dd className="font-semibold text-slate-900 mt-1">
                       Dermatology Clinics, Pharmacies, Hospitals &amp; Retail Buyers
                     </dd>
                   </div>
 
-                  <div className="rounded-2xl bg-sky-50/70 border border-sky-200/70 p-4 flex items-center justify-between gap-3">
+                  <div className="rounded-2xl bg-sky-50/80 border border-sky-200/70 p-4 flex items-center justify-between gap-3">
                     <div>
                       <dt className="text-xs font-medium text-sky-800">Direct Inquiry Line</dt>
                       <dd className="font-display font-bold text-slate-900 text-base mt-0.5">
@@ -174,7 +333,7 @@ export default function HomePage() {
       </section>
 
       {/* Trust & Value Pillars */}
-      <section className="py-16 sm:py-20 bg-white">
+      <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
@@ -195,7 +354,7 @@ export default function HomePage() {
               return (
                 <div
                   key={pillar.title}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/50 p-6 hover:bg-white hover:shadow-md hover:border-teal-200 transition-all duration-200"
+                  className="rounded-2xl border border-slate-200 bg-white p-6 hover:shadow-md hover:border-teal-200 transition-all duration-200"
                 >
                   <div
                     className={`w-12 h-12 rounded-xl border flex items-center justify-center mb-5 ${pillar.accent}`}
@@ -214,7 +373,7 @@ export default function HomePage() {
       </section>
 
       {/* Featured Brands Preview */}
-      <section className="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/70">
+      <section className="py-16 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="max-w-2xl">
@@ -243,10 +402,10 @@ export default function HomePage() {
               <Link
                 key={brand.id}
                 to={`/contact?brand=${encodeURIComponent(brand.name)}`}
-                className="group rounded-2xl bg-white border border-slate-200 p-5 flex flex-col justify-between hover:border-teal-300 hover:shadow-md transition-all"
+                className="group rounded-2xl bg-slate-50/70 border border-slate-200 p-5 flex flex-col justify-between hover:bg-white hover:border-teal-300 hover:shadow-md transition-all"
               >
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="h-11 min-w-11 px-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center font-display font-bold text-sm text-teal-700 group-hover:bg-teal-50 group-hover:border-teal-200 transition-colors">
+                  <span className="h-11 min-w-11 px-2.5 rounded-lg bg-white border border-slate-200 flex items-center justify-center font-display font-bold text-sm text-teal-700 group-hover:bg-teal-50 group-hover:border-teal-200 transition-colors">
                     {brand.monogram}
                   </span>
                   <ArrowRight

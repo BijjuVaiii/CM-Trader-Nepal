@@ -59,6 +59,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/products" className="hover:text-teal-400 transition-colors">
+                  Product Catalog
+                </Link>
+              </li>
+              <li>
                 <Link to="/contact" className="hover:text-teal-400 transition-colors">
                   Contact &amp; Inquiry
                 </Link>
@@ -97,7 +102,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Compliance & PAN Box */}
+          {/* Business Verification Box */}
           <div className="lg:col-span-3 space-y-4">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-white">
               Business Verification
@@ -108,10 +113,8 @@ export default function Footer() {
                 <span>Verified Trade Profile</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
-                <span className="text-slate-400 block">PAN Details:</span>
-                <span className="font-mono font-medium text-white">
-                  PAN No: {COMPANY_INFO.panPlaceholder}
-                </span>
+                {COMPANY_INFO.registrationStatus} operating from {COMPANY_INFO.city},{' '}
+                {COMPANY_INFO.province}.
               </p>
               <a
                 href={COMPANY_INFO.whatsappHref}

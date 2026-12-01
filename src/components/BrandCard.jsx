@@ -1,5 +1,19 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Package } from 'lucide-react';
+
+const BRANDS_WITH_PRODUCTS = new Set([
+  'Galderma',
+  'Fixderma',
+  'Brinton',
+  'Curatio',
+  'H&H',
+  'Glowrious',
+  'Contiderma',
+  'Anndossa',
+  'Biorom',
+  'Alphaderm',
+  'Derma',
+]);
 
 const ACCENT_STYLES = {
   teal: 'bg-teal-50 text-teal-700 border-teal-200/80',
@@ -9,6 +23,7 @@ const ACCENT_STYLES = {
 
 export default function BrandCard({ brand }) {
   const badgeClasses = ACCENT_STYLES[brand.accent] || ACCENT_STYLES.teal;
+  const hasProducts = BRANDS_WITH_PRODUCTS.has(brand.name);
 
   return (
     <article className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:shadow-md hover:border-teal-300/80 transition-all duration-200">
@@ -38,7 +53,16 @@ export default function BrandCard({ brand }) {
         </p>
       </div>
 
-      <div className="mt-6 pt-4 border-t border-slate-100">
+      <div className="mt-6 pt-4 border-t border-slate-100 space-y-2">
+        {hasProducts && (
+          <Link
+            to={`/products?brand=${encodeURIComponent(brand.name)}`}
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/80 text-xs sm:text-sm font-semibold transition-colors"
+          >
+            <Package className="w-4 h-4" aria-hidden="true" />
+            <span>View {brand.name} Products</span>
+          </Link>
+        )}
         <Link
           to={`/contact?brand=${encodeURIComponent(brand.name)}`}
           className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-50 hover:bg-teal-600 text-slate-800 hover:text-white border border-slate-200 hover:border-teal-600 text-sm font-semibold transition-colors"

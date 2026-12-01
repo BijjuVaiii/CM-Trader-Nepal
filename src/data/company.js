@@ -13,7 +13,6 @@ export const COMPANY_INFO = {
   whatsappHref: 'https://wa.me/9779802020009',
   email: 'cmtradersnepal@gmail.com',
   emailHref: 'mailto:cmtradersnepal@gmail.com',
-  panPlaceholder: '[Insert PAN Number]',
   registrationStatus: 'Registered Wholesale & Retail Distribution Firm',
   businessHours: [
     { days: 'Sunday – Friday', hours: '9:30 AM – 6:30 PM' },
